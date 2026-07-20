@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# The first argument passed to the script is the temporary path to the commit message file
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Check if the commit message contains "[ai]" (case-insensitive)
+if echo "$COMMIT_MSG" | grep -iq "\[ai\]"; then
+    # Remove all instances of [ai] or [AI] from the string
+    CLEANED_MSG=$(echo "$COMMIT_MSG" | sed -E 's/\[[aA][iI]\]//g')
+
+    # Trim leading or trailing spaces left over after removal
+    CLEANED_MSG=$(echo "$CLEANED_MSG" | xargs)
+
+    # Construct the updated message with your official policy tag on a new line
+    NEW_MSG="${CLEANED_MSG}
+The commit is tagged as AI-assisted per policy"
+
+    # Overwrite the temporary Git file with the clean, policy-compliant message
+    echo "$NEW_MSG" > "$COMMIT_MSG_FILE"
+fi
