@@ -217,23 +217,65 @@ body::before {
   color: var(--color-ink-faint);
 }
 
-/* Hide empty state once tasks are active (toggle `.has-tasks` on `.dashboard` later) */
+/* Hide empty state once tasks are active (toggle `.has-tasks` on `.dashboard`) */
 .dashboard.has-tasks .empty-state {
   display: none;
 }
 
+.task-list {
+  display: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard.has-tasks .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+}
+
+.task-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.task-list__text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.task-list__deadline {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
 /* --------------------------------------------------------------------------
-   Responsive: side-by-side input + button from tablet up
+   Responsive: side-by-side fields from tablet up
    -------------------------------------------------------------------------- */
 @media (min-width: 540px) {
   .task-form {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: stretch;
   }
 
   .task-form__input {
-    flex: 1;
+    flex: 1 1 100%;
     min-width: 0;
+  }
+
+  .task-form__input--deadline {
+    flex: 1 1 auto;
   }
 
   .task-form__submit {
@@ -244,6 +286,13 @@ body::before {
 
   .empty-state {
     padding-block: var(--space-xl);
+  }
+
+  .task-list__item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-md);
   }
 }
 
