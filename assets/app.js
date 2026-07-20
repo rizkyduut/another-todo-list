@@ -32,7 +32,9 @@ function renderTasks() {
     item.dataset.id = task.id;
     item.dataset.status = task.status;
 
-    item.innerHTML = "<span>" + task.text + "</span>";
+    const text = document.createElement("span");
+    text.className = "task-list__text";
+    text.textContent = task.text;
 
     const deadline = document.createElement("time");
     deadline.className = "task-list__deadline";
@@ -41,7 +43,7 @@ function renderTasks() {
       ? `Due ${task.deadline}`
       : "No deadline";
 
-    item.append(deadline);
+    item.append(text, deadline);
     taskList.appendChild(item);
   }
 }
