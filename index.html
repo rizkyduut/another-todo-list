@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/Users/roger/Projects/another-todo-list/assets/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main class="dashboard" aria-labelledby="app-title">
+        <header class="dashboard__header">
+          <h1 id="app-title" class="dashboard__brand">Task Space</h1>
+          <p class="dashboard__tagline">A calm place for what matters next.</p>
+        </header>
+
+        <form class="task-form" action="#" method="get" aria-label="Add a new task">
+          <label class="visually-hidden" for="task-input">New task</label>
+          <input
+            id="task-input"
+            class="task-form__input"
+            type="text"
+            name="task"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          />
+          <button class="task-form__submit" type="submit">Add Task</button>
+        </form>
+
+        <section
+          class="empty-state"
+          aria-live="polite"
+          aria-label="Task list"
+        >
+          <p class="empty-state__title">No tasks yet.</p>
+          <p class="empty-state__message">Enjoy your day!</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
