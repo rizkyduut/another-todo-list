@@ -23,6 +23,7 @@ function createTaskId() {
  * Renders every task in `tasks` into the active list and syncs empty-state visibility.
  */
 function renderTasks() {
+  dashboard.classList.toggle("has-tasks", tasks.length > 0);
   taskList.replaceChildren();
 
   for (const task of tasks) {
@@ -45,8 +46,6 @@ function renderTasks() {
     item.append(text, deadline);
     taskList.appendChild(item);
   }
-
-  dashboard.classList.toggle("has-tasks", tasks.length > 0);
 }
 
 taskForm.addEventListener("submit", (event) => {
