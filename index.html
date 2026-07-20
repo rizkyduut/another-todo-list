@@ -30,18 +30,33 @@
             placeholder="What needs to be done?"
             autocomplete="off"
           />
+          <label class="visually-hidden" for="deadline-input">Deadline</label>
+          <input
+            id="deadline-input"
+            class="task-form__input task-form__input--deadline"
+            type="date"
+            name="deadline"
+          />
           <button class="task-form__submit" type="submit">Add Task</button>
         </form>
 
         <section
           class="empty-state"
           aria-live="polite"
-          aria-label="Task list"
+          aria-label="Empty task list"
         >
           <p class="empty-state__title">No tasks yet.</p>
           <p class="empty-state__message">Enjoy your day!</p>
         </section>
+
+        <ul
+          id="task-list"
+          class="task-list"
+          aria-live="polite"
+          aria-label="Task list"
+        ></ul>
       </main>
     </div>
+    <script src="assets/app.js"></script>
   </body>
 </html>
