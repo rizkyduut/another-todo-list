@@ -40,6 +40,45 @@
           <button class="task-form__submit" type="submit">Add Task</button>
         </form>
 
+        <div class="task-controls" aria-label="Task list controls" hidden>
+          <div
+            class="task-controls__group task-controls__group--filter"
+            role="group"
+            aria-label="Filter tasks"
+          >
+            <button
+              type="button"
+              class="task-controls__toggle is-active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All Tasks
+            </button>
+            <button
+              type="button"
+              class="task-controls__toggle"
+              data-filter="pending"
+              aria-pressed="false"
+            >
+              Pending Tasks
+            </button>
+            <button
+              type="button"
+              class="task-controls__toggle"
+              data-filter="completed"
+              aria-pressed="false"
+            >
+              Completed Tasks
+            </button>
+          </div>
+
+          <label class="task-controls__sort-label" for="task-sort">Sort by</label>
+          <select id="task-sort" class="task-controls__sort" aria-label="Sort tasks">
+            <option value="default">Default View</option>
+            <option value="deadline">Sort by Deadline</option>
+          </select>
+        </div>
+
         <section
           class="empty-state"
           aria-live="polite"

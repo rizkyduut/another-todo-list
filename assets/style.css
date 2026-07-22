@@ -196,11 +196,101 @@ body::before {
   outline-offset: 3px;
 }
 
+.task-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.task-controls__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.task-controls__group--filter {
+  width: 100%;
+}
+
+.task-controls__toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.task-controls__toggle:hover {
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.task-controls__toggle.is-active {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent-soft);
+}
+
+.task-controls__toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.task-controls__sort-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.task-controls__sort {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.task-controls__sort:hover {
+  border-color: var(--color-border-strong);
+}
+
+.task-controls__sort:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
 .empty-state {
   margin-top: var(--space-xl);
   padding: var(--space-lg) var(--space-md);
   text-align: center;
   border-top: 1px solid var(--color-border);
+}
+
+.empty-state[hidden] {
+  display: none;
 }
 
 .empty-state__title {
@@ -217,34 +307,63 @@ body::before {
   color: var(--color-ink-faint);
 }
 
-/* Hide empty state once tasks are active (toggle `.has-tasks` on `.dashboard`) */
-.dashboard.has-tasks .empty-state {
-  display: none;
-}
-
 .task-list {
   display: none;
-  margin: var(--space-xl) 0 0;
+  margin: var(--space-md) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-border);
+  opacity: 1;
+  transition: opacity var(--transition);
 }
 
 .dashboard.has-tasks .task-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  padding-top: var(--space-lg);
+}
+
+.task-list.is-updating {
+  opacity: 0.55;
 }
 
 .task-list__item {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  align-items: flex-start;
+  gap: var(--space-sm);
   padding: 0.85rem 1rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  animation: task-item-enter 220ms ease both;
+}
+
+@keyframes task-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-list__checkbox {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.task-list__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
 .task-list__text {
@@ -252,6 +371,12 @@ body::before {
   font-size: 1rem;
   font-weight: 500;
   color: var(--color-ink);
+  transition: color var(--transition);
+}
+
+.task-list__item--completed .task-list__text {
+  color: var(--color-ink-faint);
+  text-decoration: line-through;
 }
 
 .task-list__deadline {
@@ -288,7 +413,24 @@ body::before {
     padding-block: var(--space-xl);
   }
 
-  .task-list__item {
+  .task-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .task-controls__group--filter {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .task-controls__sort {
+    width: auto;
+    min-width: 11rem;
+  }
+
+  .task-list__body {
     flex-direction: row;
     justify-content: space-between;
     align-items: baseline;
@@ -311,5 +453,6 @@ body::before {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
